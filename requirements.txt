@@ -1,0 +1,12 @@
+# Install PyTorch FIRST (CPU build, smaller download):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+transformers
+pillow
+matplotlib
+pandas
+tqdm
+fastapi
+uvicorn[standard]
+python-multipart
