@@ -47,3 +47,14 @@ jobs:
         run: |
           test -s web/index.html
           echo "Frontend file verified"
+
+      - name: Package application
+        run: |
+          git archive --format=zip --output=flower-app.zip HEAD
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flower-app
+          path: flower-app.zip
+          retention-days: 7
