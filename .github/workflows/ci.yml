@@ -1,0 +1,49 @@
+name: Flower Detection CI
+
+on:
+  push:
+    branches: [frontend-dev]
+  pull_request:
+    branches: [frontend-dev]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install application dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: |
+          python -m py_compile app.py detect.py web/web_app.py
+
+      - name: Check dependency compatibility
+        run: |
+          python -m pip check
+
+      - name: Verify required libraries
+        run: |
+          python -c "import torch, torchvision, transformers, fastapi, uvicorn, PIL; print('Library checks passed')"
+
+      - name: Verify frontend
+        run: |
+          test -s web/index.html
+          echo "Frontend file verified"
